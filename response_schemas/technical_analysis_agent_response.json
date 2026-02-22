@@ -1,0 +1,44 @@
+{
+  "agent_name": "Technical Analysis Agent",
+  "agent_id": "699ac79827338884e3c667ff",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "stocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticker": { "type": "string" },
+                "current_price": { "type": "string" },
+                "daily_change_percent": { "type": "string" },
+                "rsi_value": { "type": "string" },
+                "rsi_signal": { "type": "string" },
+                "macd_signal": { "type": "string" },
+                "ma_50": { "type": "string" },
+                "ma_200": { "type": "string" },
+                "ma_trend": { "type": "string" },
+                "support_level": { "type": "string" },
+                "resistance_level": { "type": "string" },
+                "volume_trend": { "type": "string" },
+                "overall_signal": { "type": "string" }
+              },
+              "required": ["ticker", "current_price", "daily_change_percent", "rsi_value", "rsi_signal", "macd_signal", "ma_50", "ma_200", "ma_trend", "support_level", "resistance_level", "volume_trend", "overall_signal"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["stocks"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Daily Scheduled Trigger",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Stock Analysis Manager",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "news_agent",
+      "type": "Agent",
+      "label": "News & Sentiment Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "technical_agent",
+      "type": "Agent",
+      "label": "Technical Analysis Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "financial_agent",
+      "type": "Agent",
+      "label": "Financial Metrics Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "email_agent",
+      "type": "Agent",
+      "label": "Email Delivery Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "scheduler_node",
+      "type": "Scheduler",
+      "label": "Scheduled: Daily at 7:00 AM ET",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Report Delivered",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "scheduler_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "news_agent" },
+    { "source": "manager_agent", "target": "technical_agent" },
+    { "source": "manager_agent", "target": "financial_agent" },
+    { "source": "manager_agent", "target": "email_agent" },
+    { "source": "email_agent", "target": "output_node" }
+  ]
+}

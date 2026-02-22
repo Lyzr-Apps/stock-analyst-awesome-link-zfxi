@@ -1,0 +1,43 @@
+{
+  "agent_name": "Financial Metrics Agent",
+  "agent_id": "699ac7996e78cf0fca62a1d5",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "stocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticker": { "type": "string" },
+                "pe_ratio": { "type": "string" },
+                "forward_pe": { "type": "string" },
+                "eps": { "type": "string" },
+                "eps_estimate": { "type": "string" },
+                "revenue": { "type": "string" },
+                "revenue_growth": { "type": "string" },
+                "market_cap": { "type": "string" },
+                "dividend_yield": { "type": "string" },
+                "last_earnings_date": { "type": "string" },
+                "earnings_surprise": { "type": "string" },
+                "fundamental_assessment": { "type": "string" }
+              },
+              "required": ["ticker", "pe_ratio", "forward_pe", "eps", "eps_estimate", "revenue", "revenue_growth", "market_cap", "dividend_yield", "last_earnings_date", "earnings_surprise", "fundamental_assessment"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["stocks"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

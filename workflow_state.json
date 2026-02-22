@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "news_sentiment_agent": {
+      "agent_id": "699ac79854b23e140616e583",
+      "name": "News & Sentiment Agent"
+    },
+    "technical_analysis_agent": {
+      "agent_id": "699ac79827338884e3c667ff",
+      "name": "Technical Analysis Agent"
+    },
+    "financial_metrics_agent": {
+      "agent_id": "699ac7996e78cf0fca62a1d5",
+      "name": "Financial Metrics Agent"
+    },
+    "stock_analysis_manager": {
+      "agent_id": "699ac7b627338884e3c66801",
+      "name": "Stock Analysis Manager"
+    },
+    "email_delivery_agent": {
+      "agent_id": "699ac7d77984fa1c3c49925c",
+      "name": "Email Delivery Agent"
+    }
+  },
+  "schedule": {
+    "schedule_id": "699ac7dd399dfadeac382b92",
+    "agent_id": "699ac7b627338884e3c66801",
+    "cron_expression": "0 7 * * *",
+    "timezone": "America/New_York"
+  }
+}

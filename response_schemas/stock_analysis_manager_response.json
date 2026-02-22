@@ -1,0 +1,97 @@
+{
+  "agent_name": "Stock Analysis Manager",
+  "agent_id": "699ac7b627338884e3c66801",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "executive_summary": { "type": "string" },
+          "report_date": { "type": "string" },
+          "stocks_analyzed": { "type": "number" },
+          "stock_reports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticker": { "type": "string" },
+                "company_name": { "type": "string" },
+                "sentiment": {
+                  "type": "object",
+                  "properties": {
+                    "score": { "type": "number" },
+                    "label": { "type": "string" },
+                    "headlines": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": { "type": "string" },
+                          "source": { "type": "string" }
+                        },
+                        "required": ["title", "source"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "notable_events": { "type": "string" },
+                    "summary": { "type": "string" }
+                  },
+                  "required": ["score", "label", "headlines", "notable_events", "summary"],
+                  "additionalProperties": false
+                },
+                "technical": {
+                  "type": "object",
+                  "properties": {
+                    "current_price": { "type": "string" },
+                    "daily_change": { "type": "string" },
+                    "rsi": { "type": "string" },
+                    "rsi_signal": { "type": "string" },
+                    "macd_signal": { "type": "string" },
+                    "ma_50": { "type": "string" },
+                    "ma_200": { "type": "string" },
+                    "ma_trend": { "type": "string" },
+                    "support": { "type": "string" },
+                    "resistance": { "type": "string" },
+                    "volume_trend": { "type": "string" },
+                    "overall_signal": { "type": "string" }
+                  },
+                  "required": ["current_price", "daily_change", "rsi", "rsi_signal", "macd_signal", "ma_50", "ma_200", "ma_trend", "support", "resistance", "volume_trend", "overall_signal"],
+                  "additionalProperties": false
+                },
+                "financials": {
+                  "type": "object",
+                  "properties": {
+                    "pe_ratio": { "type": "string" },
+                    "forward_pe": { "type": "string" },
+                    "eps": { "type": "string" },
+                    "eps_estimate": { "type": "string" },
+                    "revenue": { "type": "string" },
+                    "revenue_growth": { "type": "string" },
+                    "market_cap": { "type": "string" },
+                    "dividend_yield": { "type": "string" },
+                    "last_earnings": { "type": "string" },
+                    "earnings_surprise": { "type": "string" },
+                    "assessment": { "type": "string" }
+                  },
+                  "required": ["pe_ratio", "forward_pe", "eps", "eps_estimate", "revenue", "revenue_growth", "market_cap", "dividend_yield", "last_earnings", "earnings_surprise", "assessment"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["ticker", "company_name", "sentiment", "technical", "financials"],
+              "additionalProperties": false
+            }
+          },
+          "recommendations": { "type": "string" }
+        },
+        "required": ["executive_summary", "report_date", "stocks_analyzed", "stock_reports", "recommendations"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
